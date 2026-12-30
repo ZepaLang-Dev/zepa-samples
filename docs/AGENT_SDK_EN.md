@@ -1,7 +1,9 @@
 # Zepa Agent SDK — tool, permission, audit
 
-Release line: v2.11.19 (B4 acceptance-contract certified;
+Release line: v2.14.0 (current Latest, Linux+Windows binaries;
+macOS pending, B4 partial Linux+Windows only — not certified;
 `self_hosted=false`, shipped CLI is the Rust reference).
+Updated 2026-12-31; the agent-starter sample is verified on v2.14.0.
 
 ## 1. Tool contract
 
@@ -36,10 +38,16 @@ start as dry-run/confirmation. Manifest mirror:
 
 ```toml
 [permissions]
-filesystem = ["./data"]
-network = []
+filesystem = "read"
+network = false
 process = false
 ```
+
+Note: the v2.14.0 manifest form above is coarse (`filesystem` is
+`none|read|write`; `network`/`process` are booleans). The
+resource-scoped grants (`fs.read:./data`) are the sample-level
+contract today; mapping them onto manifest enforcement is part of
+the native increment in §6.
 
 ## 3. Agent loop
 

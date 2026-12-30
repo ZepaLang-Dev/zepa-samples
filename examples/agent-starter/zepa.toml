@@ -4,9 +4,12 @@ version = "0.1.0"
 main = "main.zp"
 status = "sample"
 
+# v2.14.0 manifest permissions are coarse (filesystem = none|read|write,
+# network/process = bool). The resource-scoped grants in main.zp are the
+# sample-level contract; see docs/AGENT_SDK_EN.md.
 [permissions]
-filesystem = ["./data"]
-network = []
+filesystem = "read"
+network = false
 process = false
 
 [dependencies]

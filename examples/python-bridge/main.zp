@@ -1,3 +1,10 @@
-let result = process_run("python3", ["tools/analyze.py", "input.json", "output.json"])
+# Sample: Python bridge, interim file-JSON pattern. Zepa writes input
+# JSON, runs the Python helper with process_run (argv array, no shell),
+# and parses the JSON the helper prints to stdout. Helper lives at
+# ../../python-bridge/tools/analyze.py relative to this folder.
+write_text("input.json", json([{"title": "learn zepa"}, {"title": "ship sample"}]))
+let result = process_run("python3", ["../../python-bridge/tools/analyze.py", "input.json"])
 assert(result["success"] == true, "python bridge failed")
-say(read_text("output.json"))
+let summary = from_json(result["stdout"])
+assert(summary["ok"] == true and summary["count"] == 2, "python summary")
+say json({"example": "python-bridge", "result": summary})

@@ -1,3 +1,12 @@
+> **Historical note (2026-12-31):** this audit describes the repo as of its
+> preparation (base 5420fce, Zepa v2.11.19 era) and is kept as a record, not
+> current status. Since then: Zepa v2.14.0 is Latest (Linux+Windows binaries,
+> macOS pending, B4 partial — not certified), the sample set grew to nine
+> (agent-starter, config-parser, json-api, markdown, multi-module,
+> python-bridge, sqlite-crud, static-server, todo-cli), and all nine were
+> verified locally on v2.14.0 (`zepa check` + `zepa run`). Current status
+> lives in README.md.
+
 # Real-world samples audit — P3 (base 5420fce, prepared, not pushed)
 
 ## Existing

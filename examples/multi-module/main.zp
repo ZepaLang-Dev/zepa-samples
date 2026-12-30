@@ -1,7 +1,8 @@
-# Example: multi-module project. Import inlining shares one scope;
-# keep modules beside main.zp.
-import "util.zp"
-import "report.zp"
+# Example: multi-module project. Legacy `use "file.zp"` imports inline
+# into one shared scope; keep modules beside main.zp. (Verified on
+# v2.14.0: `import "util.zp"` parses but does not bring names in.)
+use "util.zp"
+use "report.zp"
 
 let values = [10, 20, 12]
 let report = make_report(shout("zepa report"), values)

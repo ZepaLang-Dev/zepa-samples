@@ -1,7 +1,7 @@
 # Python Bridge
-Release line: v2.11.19
+Release line: v2.14.0 (current Latest, Linux+Windows binaries; macOS pending)
 ## 1. Status
-Phase 1 design; interim pattern uses process_run + JSON files. No python.run builtin yet; self_hosted=false.
+Phase 1 design, updated 2026-12-31; interim pattern uses process_run + JSON files and is verified on v2.14.0 (examples/python-bridge). No python.run builtin yet; self_hosted=false.
 ## 2. Contract
 Input/output JSON only. Result {status,success,stdout,stderr}; future python_run(script,input,timeout_ms,env_allowlist,cwd) adds stdin, timeout kill, caps.
 ## 3. Safety

@@ -1,0 +1,12 @@
+[package]
+name = "zepa-example-python-bridge"
+version = "0.1.0"
+main = "main.zp"
+status = "example"
+
+[permissions]
+filesystem = "write"
+network = false
+process = true
+
+[dependencies]
